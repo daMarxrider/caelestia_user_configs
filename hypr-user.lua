@@ -56,5 +56,21 @@ require("hypr-touch")
 hl.config({ misc = { initial_workspace_tracking = 2 } })
 require("hypr-dialogs")
 
+-- Never move the mouse on its own (e.g. to the center of a newly focused dialog)
+hl.config({ cursor = { no_warps = true } })
+
+-- ...except when moving focus yourself with Super+arrows: then the cursor
+-- follows to the newly focused window, like before
+for _, dir in ipairs({ "left", "right", "up", "down" }) do
+    hl.unbind("SUPER + " .. dir)
+    hl.bind("SUPER + " .. dir, function()
+        hl.dispatch(hl.dsp.focus({ direction = dir }))
+        local w = hl.get_active_window()
+        if w and w.at and w.size then
+            hl.dispatch(hl.dsp.cursor.move({ x = w.at.x + w.size.x / 2, y = w.at.y + w.size.y / 2 }))
+        end
+    end)
+end
+
 -- Super+B: open a new browser window on the current workspace
 hl.bind("SUPER + B", hl.dsp.exec_cmd("brave --new-window"))

@@ -50,7 +50,10 @@ hl.config({
 hl.curve("linear", { type = "bezier", points = { { 0, 0 }, { 1, 1 } } })
 hl.animation({ leaf = "borderangle", enabled = true, speed = 100, bezier = "linear", style = "loop" })
 require("hypr-touch")
-require("hypr-follow-parent")
+
+-- Windows open on the workspace their launching process was started on, and
+-- keep following the first window of that process (e.g. a terminal) when moved
+hl.config({ misc = { initial_workspace_tracking = 2 } })
 
 -- Super+B: open a new browser window on the current workspace
 hl.bind("SUPER + B", hl.dsp.exec_cmd("brave --new-window"))

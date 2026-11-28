@@ -19,11 +19,20 @@
     "background": {
         "wallpaperEnabled": true
     },
+    "dashboard": {
+        "showClockSeconds": false
+    },
     "general": {
         "apps": {
             "terminal": [
                 "kitty"
             ]
+        }
+    },
+    "launcher": {
+        "showOnHover": false,
+        "useFuzzy": {
+            "apps": false
         }
     },
     "services": {

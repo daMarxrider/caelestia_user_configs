@@ -59,7 +59,10 @@ require("hypr-dialogs")
 -- Super+B: open a new browser window on the current workspace
 hl.bind("SUPER + B", hl.dsp.exec_cmd("brave --new-window"))
 
--- Auto-rotate the screen with the accelerometer, only in tablet mode
-hl.on("hyprland.start", function()
-    hl.exec_cmd(os.getenv("HOME") .. "/.config/caelestia/autorotate.py")
-end)
+-- Auto-rotate the screen with the accelerometer, only in tablet mode.
+-- Not started on machines without a tablet-mode switch (e.g. the desktop).
+if require("hypr-devices").has_tablet_switch() then
+    hl.on("hyprland.start", function()
+        hl.exec_cmd(os.getenv("HOME") .. "/.config/caelestia/autorotate.py")
+    end)
+end

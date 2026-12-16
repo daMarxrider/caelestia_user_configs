@@ -5,6 +5,10 @@
 -- re-runs this config, and then hl.plugin.hyprgrass exists and the binds below
 -- get registered. After a Hyprland update run ~/.config/caelestia/hyprgrass-build.sh
 
+-- Nothing to do without a touchscreen (the same config is shared with a desktop).
+-- hyprgrass-load.sh checks as well.
+if not require("hypr-devices").has_touchscreen() then return end
+
 hl.on("hyprland.start", function()
     hl.exec_cmd(os.getenv("HOME") .. "/.config/caelestia/hyprgrass-load.sh")
 end)

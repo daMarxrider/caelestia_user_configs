@@ -1,3 +1,11 @@
+-- Programs started at login (polkit agent, shell, ...) must not get a workspace
+-- launch token, or their first window, and that of any app started from the
+-- launcher, opens on workspace 1. This file loads before hyprland/execs.lua, so
+-- this handler runs before they start; hypr-user.lua turns tracking back on.
+hl.on("hyprland.start", function()
+    hl.config({ misc = { initial_workspace_tracking = 0 } })
+end)
+
 return {
   -- Changing default apps:
   browser          = "brave",    -- Change default browser to Zen

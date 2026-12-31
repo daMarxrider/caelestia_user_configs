@@ -54,6 +54,10 @@ require("hypr-touch")
 -- Windows open on the workspace their launching process was started on, and
 -- keep following the first window of that process (e.g. a terminal) when moved
 hl.config({ misc = { initial_workspace_tracking = 2 } })
+-- Turned off in hypr-vars.lua while the login programs start
+hl.on("hyprland.start", function()
+    hl.config({ misc = { initial_workspace_tracking = 2 } })
+end)
 require("hypr-dialogs")
 
 -- Super+B: open a new browser window on the current workspace
